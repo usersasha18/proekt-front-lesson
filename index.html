@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ALGO ARCH</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #222;
+        }
+
+        /* Шапка сайта */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #222;
+            margin: 0 15px;
+            font-size: 14px;
+        }
+
+        .btn-top {
+            padding: 10px 20px;
+            border: 1px solid #222;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Главный баннер с картинкой */
+        .banner {
+            background-color: antiquewhite;
+            /* Готовая картинка загородного дома */
+            background-image: linear-gradient(to right, rgba(255,255,255,0.7), rgba(255,255,255,0.1)),
+                              url('https://unsplash.com');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 60px;
+            border-radius: 20px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+            font-size: 64px;
+            margin: 0;
+            font-weight: normal;
+        }
+
+        .subtitle {
+            margin: 5px 0 25px 0;
+            font-size: 14px;
+        }
+
+        .desc {
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 35px;
+            max-width: 450px;
+        }
+
+        .btn-main {
+            padding: 16px 36px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn-main:hover, .btn-top:hover {
+            background: #eee;
+        }
+        .banner {
+            position: relative;
+            height: 400px;
+            background-color: antiquewhite;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.75), rgba(255,255,255,0.15)),
+                                url('https://avatars.mds.yandex.net/i?id=640f42298afa8365bf3b9b9ad1c87f74_l-5234483-images-thumbs&n=13');
+            background-size: cover;         /* Растягивает фото на весь блок */
+            background-position: center;    /* Центрирует домик */
+            background-repeat: no-repeat;
+
+            /* Уменьшаем верхний и нижний отступ с 80px до 30px (или поставьте 20px) */
+            padding: 30px 40px;
+            border-radius: 20px;
+        }
+        .image-text {
+            position: absolute;
+            top: 70px;
+            left: 70px;
+        }
+        .step-project {
+            border-radius: 20px;
+        }
+        .wrapper-project {
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: repeat(1fr);
+            grid-template-rows: auto auto;
+            grid-template-areas:
+               "area1 area2 area3"
+               "area4 area5 area5";
+        }
+
+        .item-wrapper {
+            padding: 20px;
+        }
+        .item-wrapper:nth-child(1) {
+            grid-area: area1;
+            border: 1px solid black;
+        }
+        .item-wrapper:nth-child(2) { grid-area: area2;border: 1px solid black; }
+        .item-wrapper:nth-child(3) { grid-area: area3;border: 1px solid black; }
+        .item-wrapper:nth-child(4) { grid-area: area4;border: 1px solid black;}
+        .item-wrapper:nth-child(5) { grid-area: area5;border: 1px solid black; }
+
+        .footer {
+            background-color: #fdf0dc;
+            padding: 40px 60px;
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .footer-logo {
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .logo-icon {
+            display: block;
+            font-size: 28px;
+        }
+
+        .footer-logo b {
+            font-size: 11px;
+        }
+
+        .footer-btn {
+            padding: 12px 24px;
+            border: 1px solid #333;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .footer-btn:hover {
+            background-color: #333;
+            color: #fff;
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-nav a {
+            text-decoration: none;
+            color: #333;
+        }
+
+        .footer-nav a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .footer-contacts a {
+            color: #333;
+        }
+
+        .footer-contacts a.no-underline {
+            text-decoration: none;
+        }
+
+        .nazvanie{
+            font-size: 40px;
+            background-color: antiquewhite;
+            margin-left: 10px;
+        }
+
+
+        img{
+            height: 30px;
+            width: 30px ;
+            margin-left: 9px ;
+            margin-top: 5px;
+
+        }
+
+        .obshi_div{
+            display: flex;
+            justify-content: space-around ;
+
+            gap: 25px;
+
+        }
+
+        .div_pc{
+             background-color: antiquewhite;
+             height: 100px;
+             width: 200px;
+             border-radius: 12px;
+        }
+
+
+
+        .div_google{
+             background-color: antiquewhite;
+             height: 100px;
+             width: 200px;
+             border-radius: 12px;
+        }
+
+        .div_dolar{
+             background-color: antiquewhite;
+             height: 100px;
+             width: 200px;
+             border-radius: 12px;
+        }
+
+
+        .pic{
+           display: flex;
+           padding-left: 12px;
+           padding-top: 5px;
+        }
+
+        .d{
+            font-size:12px ;
+            margin-left: 9px;
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+
+    <!-- Шапка -->
+    <header>
+        <div class="header-image">
+            <b> Algo Arch</b> &nbsp;&nbsp;
+            <a href="#" onclick="alert('Выбор города')"> город N</a>
+
+        </div>
+
+        <div class="menu">
+            <a href="#" onclick="alert('Раздел: О компании')">О компании</a>
+            <a href="#" onclick="alert('Раздел: Каталог')">Каталог</a>
+            <a href="#" onclick="alert('Раздел: Услуги')">Услуги</a>
+            <button class="btn-top" onclick="alert('Форма заказа проекта')">Заказать проект</button>
+        </div>
+    </header>
+
+    <!-- Баннер -->
+    <div class="banner">
+        <div class="image-text">
+         <h1>ALGO ARCH</h1>
+        <p class="subtitle">Архитектурное бюро</p>
+        <p class="desc">
+            Разрабатываем проекты для малоэтажного строительства.<br>
+            Создаем пространство для жизни
+        </p>
+        <button class="btn-main" onclick="alert('Заявка принята!')">Заказать проект</button>
+        </div>
+    </div>
+    <p style="background-color: #fbd4b1;foht-weight:700; font-size:40px; padding;">Технологии проэктов </p>
+    <div style="display: flex; gap: 10px; padding: 20px;justify-content: space-around;"> <!-- Карточка 1 --> <div style="border: 1px solid #ccc; border-radius: 8px; width: 220px; overflow: hidden; text-align: center;"> <img src="https://avatars.mds.yandex.net/i?id=2e45336143601a78da6744954b9dd85f_l-5875590-images-thumbs&n=13" style="width: 100%; height: 140px; object-fit: cover;" id="01a267c0-61d2-7b92-b31f-88626e13e317"> <h3 style="margin: 10px 0; font-size: 16px;">Деревяные дома</h3> <p style="color: #666; font-size: 13px; padding: 0 10px;">дом из дерева .</p> </div> <!-- Карточка 2 --> <div style="border: 1px solid #ccc; border-radius: 8px; width: 220px; overflow: hidden; text-align: center;"> <img src="https://i.pinimg.com/474x/4d/a0/c3/4da0c3128bc282139423a25601290c74.jpg" style="width: 100%; height: 140px; object-fit: cover;" id="01a267c0-6521-7b30-94f9-18a0eb65a505"> <h3 style="margin: 10px 0; font-size: 16px;">кирпичные дома</h3> <p style="color: #666; font-size: 13px; padding: 0 10px;">дом из кирпича.</p> </div> <!-- Карточка 3 --> <div style="border: 1px solid #ccc; border-radius: 8px; width: 220px; overflow: hidden; text-align: center;"> <img src="https://avatars.mds.yandex.net/i?id=700fde7aaf0976e1d3407303aba0c08a-4259279-images-thumbs&n=13" style="width: 100%; height: 140px; object-fit: cover;" id="01a267c0-69a0-7252-b828-8634b7049cd1"> <h3 style="margin: 10px 0; font-size: 16px;">каркасные дома </h3> <p style="color: #666; font-size: 13px; padding: 0 10px;">дерево и метал </p> </div> </div>
+
+    <div class="step-project">
+        <p style="background-color: #fbd4b1;foht-weight:700; font-size:40px;">Этапы работы над проектом</p>
+        <div class="wrapper-project">
+            <div class="item-wrapper">
+                <h4>Архитектурное решение</h4>
+                <p>123 ₽/ м²</p>
+            </div>
+            <div class="item-wrapper">
+                <h4>3D визуализация</h4>
+                <p>124 ₽/ м²</p>
+            </div>
+            <div class="item-wrapper">
+                <h4>Интерьерное решение</h4>
+                <p>125 ₽/ м²</p>
+            </div>
+            <div class="item-wrapper">
+                <h4>Конструктивное решение</h4>
+                <p>126 ₽/ м²</p>
+            </div>
+            <div class="item-wrapper">
+                <h4>Эскизное проектирование</h4>
+                <p>128 ₽/ м²</p>
+            </div>
+        </div>
+    </div>
+    <h3 class = "nazvanie"> Чем можем похвастаться </h3>
+
+        <div class ="obshi_div">
+
+
+            <div class="div_pc">
+
+                <img class = "pic" src ="https://www.svgrepo.com/show/448533/monitor.svg">
+
+                <p class = "d"> Локтпифдуавф дд жфж фввввввввввз фжжжжжжж</p>
+
+            </div>
+
+            <div class = "div_google">
+
+                <img class = "pic" src ="https://cdn-icons-png.flaticon.com/512/7091/7091179.png">
+
+                <p  class = "d"> Сампропапп аапвллоов  авааа ввввв двввв двфвфлзлуулжж</p>
+
+            </div>
+
+            <div class = "div_dolar">
+
+                <img src ="https://i.pinimg.com/originals/6b/aa/04/6baa040f21f721c6cc65692427d1fbf1.png">
+
+                <p  class = "d"> Портикнорт проыт акавлы ттцщвлыд д </p>
+
+            </div>
+
+
+        </div>
+    <footer class="footer">
+        <!-- Левая часть: логотип, кнопка и меню -->
+        <div class="footer-left">
+            <div class="footer-logo">
+                <span class="logo-icon"></span>
+                <b>Algo Arch</b>
+            </div>
+
+            <button class="footer-btn" onclick="alert('Форма заказа проекта')">Заказать проект</button>
+
+            <nav class="footer-nav">
+                <a href="#" onclick="alert('О компании')">О компании</a>
+                <a href="#" onclick="alert('Каталог')">Каталог</a>
+                <a href="#" onclick="alert('Услуги')">Услуги</a>
+            </nav>
+        </div>
+
+        <!-- Правая часть: контакты -->
+        <div class="footer-contacts">
+            <div>✉️ <a href="mailto:example@example.org">vanya@krutoi.ru</a></div>
+            <div>📞 <a href="tel:связь" class="no-underline">к маге обратись</a></div>
+            <div>📍 город Nаходка</div>
+        </div>
+    </footer>
+</body>
+</html>
